@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: ConfigChangeTracker
+  profiles:
+    active: dev
+springdoc:
+  swagger-ui.path: /swagger
+server:
+  port: 8083
+resilience4j:
+  retry:
+    instances:
+      notificationRetry:
+        max-attempts: 3
+        wait-duration: 500ms
+management:
+  endpoints:
+    web:
+      base-path: "/"
+      exposure:
+        include: health,metrics
+  server:
+    port: 8084
+app:
+  cors:
+    allowed-origins: http://localhost:8083
+  notification-server:
+    protocol: http
+    host: localhost
+    port: 8085
+    path: /notify
